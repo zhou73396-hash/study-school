@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.studyschool.mapper.StudentMapper">
+
+  <select id="search" resultType="com.studyschool.entity.Student">
+    select id, name, score, email, create_time from student
+    <where>
+      <if test="name != null">
+        and name like concat('%', #{name}, '%')
+      </if>
+      <if test="minScore != null">
+        and score >= #{minScore}
+      </if>
+      <if test="maxScore != null">
+        and score &lt;= #{maxScore}
+      </if>
+    </where>
+  </select>
+
+</mapper>
